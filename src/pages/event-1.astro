@@ -147,7 +147,7 @@
 
   /* ─── HERO ──────────────────────────────────────────────────── */
   .hero {
-    padding-top: var(--header);
+    padding-top: calc(var(--header) + 32px);
     min-height: 90vh;
     display: flex;
     align-items: stretch;
@@ -1060,6 +1060,73 @@
     body { padding-bottom: 72px; }
   }
 
+  /* ─── URGENCY BANNER ───────────────────────────────────────── */
+  .urgency-banner {
+    position: fixed;
+    top: var(--header);
+    left: 0; right: 0;
+    z-index: 99;
+    background: linear-gradient(90deg, #1a2a0a 0%, #0d1a05 100%);
+    border-bottom: 1px solid rgba(118,184,42,0.3);
+    padding: 0.45rem max(1.5rem, env(safe-area-inset-left, 0px));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+  }
+  .urgency-banner-text {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--white);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .urgency-banner-text .ub-dot {
+    width: 6px; height: 6px;
+    background: var(--alert);
+    border-radius: 50%;
+    animation: pulse 1.6s ease infinite;
+    flex-shrink: 0;
+  }
+  .urgency-banner-text strong { color: var(--alert); }
+  .urgency-sep {
+    width: 1px; height: 14px;
+    background: rgba(255,255,255,0.15);
+    flex-shrink: 0;
+  }
+  @media (max-width: 600px) {
+    .urgency-sep { display: none; }
+    .urgency-banner { gap: 0.5rem; flex-direction: column; padding-top: 0.4rem; padding-bottom: 0.4rem; }
+  }
+
+  /* ─── URGENCY SEATS ─────────────────────────────────────────── */
+  .seats-left {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.58rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--alert);
+    margin-top: 0.65rem;
+    padding: 0.4rem 0.75rem;
+    background: rgba(255,100,50,0.08);
+    border: 1px solid rgba(255,100,50,0.25);
+    border-radius: var(--r);
+  }
+  .seats-left .sl-dot {
+    width: 5px; height: 5px;
+    background: var(--alert);
+    border-radius: 50%;
+    animation: pulse 1.6s ease infinite;
+    flex-shrink: 0;
+  }
+
   /* LANGUAGE TOGGLE */
   .lang-wrap { position: relative; }
   .lang-btn { display: flex; align-items: center; gap: 0.4rem; cursor: pointer; font-family: 'DM Mono', monospace; font-size: 0.6rem; text-transform: uppercase; letter-spacing: 0.14em; color: var(--muted); background: none; border: 1px solid var(--border); border-radius: var(--r); padding: 0.35rem 0.7rem; transition: color 0.2s, border-color 0.2s; }
@@ -1109,6 +1176,18 @@
     </div>
   </div>
 </header>
+
+<!-- ── URGENCY BANNER ─────────────────────────────────────────── -->
+<div class="urgency-banner">
+  <div class="urgency-banner-text">
+    <span class="ub-dot"></span>
+    <strong>Final seats</strong> - only a few spots left
+  </div>
+  <div class="urgency-sep"></div>
+  <div class="urgency-banner-text">
+    Sales closes <strong>12 December</strong> - secure your spot now
+  </div>
+</div>
 
 <!-- ── HERO ─────────────────────────────────────────────────────── -->
 <section class="hero" id="about">
@@ -1174,6 +1253,10 @@
         <div class="price-save">Save 300 SEK</div>
       </div>
 
+      <div class="seats-left" style="justify-content:center;">
+        <span class="sl-dot"></span>Final seats - closes soon
+      </div>
+
       <div class="ticket-divider" style="margin:1.25rem 0;"></div>
 
       <ul class="ticket-perks">
@@ -1197,6 +1280,9 @@
       <div class="price-old">795 SEK</div>
       <div class="price-big">395 SEK</div>
       <div class="price-save">Save 300 SEK</div>
+    </div>
+    <div class="seats-left" style="justify-content:center;">
+      <span class="sl-dot"></span>Final seats - closes soon
     </div>
     <div class="ticket-divider" style="margin:1.25rem 0;"></div>
     <ul class="ticket-perks">
@@ -1545,7 +1631,8 @@
 <!-- ── STICKY BAR ────────────────────────────────────────────────── -->
 <div class="sticky-bar" id="stickyBar">
   <div class="sb-info">
-    <p>In-Person · Stockholm</p>
+    <p>In-Person · Stockholm · 12 Dec</p>
+    <p>&#9888; Final seats - sale closes soon</p>
   </div>
   <a href="#ticket" class="sticky-btn">Get ticket</a>
 </div>
